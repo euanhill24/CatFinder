@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* Palette and type. See DESIGN.md. Nothing is pure black, pure white or cold grey. */
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-nunito);
+
+  --color-cream: #fdf6ee;
+  --color-card: #fffbf5;
+  --color-ink: #2d1b12;
+  --color-bark: #9b7a6e;
+  --color-dust: #c4a89c;
+  --color-rose: #e85d75;
+  --color-tangerine: #f4a261;
+  --color-blush: #fde8ed;
+  --color-fog: #ede8e3;
+  --color-dismiss: #8c8c8c;
+  --color-shortlist: #fff8f5;
+
+  --radius-card: 32px;
+  --shadow-card: 0 28px 60px -18px rgba(100, 40, 20, 0.45), 0 10px 24px -8px rgba(100, 40, 20, 0.18);
+  --shadow-soft: 0 10px 30px -10px rgba(100, 40, 20, 0.22), 0 2px 8px rgba(100, 40, 20, 0.06);
+  --shadow-like: 0 14px 30px -8px rgba(232, 93, 117, 0.6), 0 4px 10px rgba(232, 93, 117, 0.25);
+  --shadow-dismiss: 0 10px 24px -8px rgba(100, 40, 20, 0.25), 0 2px 6px rgba(100, 40, 20, 0.08);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft washes of blush and apricot behind every screen. */
+.wash {
+  background:
+    radial-gradient(70% 45% at 0% 0%, #fde3e8 0%, transparent 70%),
+    radial-gradient(60% 40% at 100% 12%, #fdebd3 0%, transparent 70%),
+    radial-gradient(80% 50% at 50% 110%, #fbdfe4 0%, transparent 70%),
+    var(--color-cream);
+}
+
+.brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-tangerine), var(--color-rose));
+}
+
+/* Frosted panel for text that sits on a photo. */
+.glass {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.on-photo {
+  text-shadow: 0 1px 12px rgba(45, 27, 18, 0.45);
+}
+
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring);
+  }
+}
+
+/* A new top card settles into place. */
+@keyframes card-rise {
+  from {
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Hearts that drift up when a cat is saved. */
+@keyframes heart-float {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), -260px) scale(var(--s)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
