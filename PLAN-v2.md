@@ -50,10 +50,10 @@ Other choices under option A:
 
 - Build on a new branch, proposed name **`v2`**, created from `main`. This plan and `PRD-v2.md` move with it.
 - `main` and the live v1 app stay untouched until cut-over. The v1 scheduled run keeps working.
-- v2 gets its **own Vercel project** pointing at the `v2` branch, so she can test on a real URL without disturbing v1.
+- v2 **reuses the existing `cat-finder` Vercel project** and its address, with the production branch set to `v2`. v1 stopped working when its database was replaced, so there is nothing to protect.
 - v2 **replaces v1's table** in the existing Supabase project. From that point the v1 app and its scheduled run stop working, which is accepted because v1 is not in use.
 - GitHub only runs scheduled workflows from the default branch. Until cut-over, the collector is run by hand; the 4-hourly schedule starts when `v2` merges to `main`.
-- Cut-over: merge `v2` to `main`, point the main URL at the v2 project, confirm one scheduled run succeeds, then remove v1's Vercel project.
+- Cut-over: merge `v2` to `main`, set the Vercel production branch back to `main`, and confirm one scheduled run succeeds.
 
 ## 4. Repository shape
 
@@ -75,7 +75,7 @@ Data: `listings`, `collection_runs`, and the fields in PRD §8. Row-level securi
 
 ## 5. Milestones
 
-**Progress:** milestones 1–5 done, plus the stale-collection banner from milestone 12 and a full visual redesign (see `DESIGN.md`). The Supabase database now holds the v2 schema and the sample cats, and v1's scheduled workflow is disabled. Next: milestone 6 (deploy).
+**Progress:** milestones 1–5 done, plus the stale-collection banner from milestone 12 and a full visual redesign (see `DESIGN.md`). The Supabase database now holds the v2 schema and the sample cats, and v1's scheduled workflow is disabled. Next: milestone 6 (deploy), reusing the existing `cat-finder` Vercel project and its address.
 
 Each milestone ends with something that can be checked. UI comes first, on sample data, so the feel can be tested on her phone before any scraping exists.
 
@@ -88,7 +88,7 @@ Each milestone ends with something that can be checked. UI comes first, on sampl
 | 3 | **Shell and status.** Installable app, header, loading, error, empty and offline states, "last checked" time | R-80, R-81, R-90, R-91 | With the database unreachable the app shows the real error, never "all caught up" |
 | 4 | **Swipe deck.** Card, drag with tilt and overlay, buttons, tap to open, saved decisions, failed-save message, new-since-last-visit count, undo | R-40–R-49 | Browser tests pass at 360px and 390px; swipe and tap both work on touch emulation |
 | 5 | **Detail view and saved list.** Gallery, description, scores with reasons, original advert link, saved list with status badge, remove | R-50–R-56, R-70–R-74 | Like → appears in saved list; gone cats are badged, not hidden |
-| 6 | **Deploy and phone test.** v2 Vercel project, no search indexing | N-01, N-02, N-06 | She tries it on her phone with sample cats. Feedback is fixed before Phase 2 |
+| 6 | **Deploy and phone test.** `cat-finder` Vercel project, no search indexing | N-01, N-02, N-06 | She tries it on her phone with sample cats. Feedback is fixed before Phase 2 |
 
 ### Phase 2 — Real cats
 
