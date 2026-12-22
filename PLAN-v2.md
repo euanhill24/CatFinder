@@ -75,7 +75,7 @@ Data: `listings`, `collection_runs`, and the fields in PRD §8. Row-level securi
 
 ## 5. Milestones
 
-**Progress:** milestones 1–5 done, plus the stale-collection banner from milestone 12 and a full visual redesign (see `DESIGN.md`). Next: replace the database, then milestone 6 (deploy).
+**Progress:** milestones 1–5 done, plus the stale-collection banner from milestone 12 and a full visual redesign (see `DESIGN.md`). The Supabase database now holds the v2 schema and the sample cats, and v1's scheduled workflow is disabled. Next: milestone 6 (deploy).
 
 Each milestone ends with something that can be checked. UI comes first, on sample data, so the feel can be tested on her phone before any scraping exists.
 
